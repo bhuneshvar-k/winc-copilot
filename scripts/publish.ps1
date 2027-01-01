@@ -29,7 +29,7 @@ try {
         }
         git merge-base --is-ancestor $run.headSha HEAD
         if ($LASTEXITCODE -ne 0) { throw 'Build commit is not in current main history' }
-        git diff --quiet $run.headSha HEAD -- src tests LICENSE LICENSE-WINC-SDK LICENSE-THIRD-PARTY plugins/copilot-suggestions/LICENSE plugins/copilot-suggestions/LICENSE-WINC-SDK plugins/copilot-suggestions/LICENSE-THIRD-PARTY Cargo.toml Cargo.lock build.rs scripts/package.ps1 scripts/package.py scripts/notices.py .github/workflows/build.yml
+        git diff --quiet $run.headSha HEAD -- src tests LICENSE LICENSE-WINC-SDK LICENSE-THIRD-PARTY plugins/copilot/LICENSE plugins/copilot/LICENSE-WINC-SDK plugins/copilot/LICENSE-THIRD-PARTY Cargo.toml Cargo.lock build.rs scripts/package.ps1 scripts/package.py scripts/notices.py .github/workflows/build.yml
         if ($LASTEXITCODE -ne 0) { throw 'Build inputs have changed since the selected run' }
         $destination=Join-Path $root ('.work/release-'+$RunId+'-'+[Guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Force -Path $destination | Out-Null
@@ -38,7 +38,7 @@ try {
         & gh @downloadArgs
         if ($LASTEXITCODE -ne 0) {throw 'Artifact download failed'}
     }
-    $path='plugins/copilot-suggestions/plugin.json'
+    $path='plugins/copilot/plugin.json'
     $m=Get-Content -LiteralPath $path -Encoding utf8 -Raw|ConvertFrom-Json
     $built=git show ($run.headSha+':'+$path)|Out-String|ConvertFrom-Json
     if ($m.version -ne $built.version -or ($m.contributes.settings|ConvertTo-Json -Depth 32 -Compress) -ne ($built.contributes.settings|ConvertTo-Json -Depth 32 -Compress)) {
@@ -55,7 +55,7 @@ try {
     $assets=@()
     foreach($key in @('windows-x64','windows-arm64','macos-x64','macos-arm64','linux-x64','linux-arm64')) {
         $folder=Join-Path $destination "$key"
-        $name="copilot-suggestions-$($m.version)-$key.zip"
+        $name="copilot-$($m.version)-$key.zip"
         $archive=Join-Path $folder $name
         $sumfile="$archive.sha256"
         if (!(Test-Path -LiteralPath $archive -PathType Leaf) -or !(Test-Path -LiteralPath $sumfile -PathType Leaf)) {throw "Missing $key artifact"}
@@ -87,7 +87,7 @@ try {
     # Verify the draft assets before modifying main or publishing a tag.
     $notes=Join-Path $destination 'release-notes.md'
     @(
-        "# Copilot Suggestions $($m.version)",
+        "# Copilot $($m.version)",
         '',
         '- Native inline completions and Next Edit Suggestions in Winc.',
         '- Windows, macOS and Linux on x64 and ARM64. Install or select the official Copilot Language Server in Winc.',
@@ -97,7 +97,7 @@ try {
         '',
         'Install via Winc Add Plugin using the repository Git URL. The ZIP files below are platform binaries verified by the plugin manifest.'
     )|Set-Content -LiteralPath $notes -Encoding utf8NoBOM
-    & gh release create $tag @assets --repo $repo --target $head --draft --title "Copilot Suggestions $($m.version)" --notes-file $notes
+    & gh release create $tag @assets --repo $repo --target $head --draft --title "Copilot $($m.version)" --notes-file $notes
     if ($LASTEXITCODE -ne 0) {throw 'Draft creation failed; inspect releases before retrying'}
     $release=gh release view $tag --repo $repo --json tagName,url,isDraft,assets | ConvertFrom-Json
     if ($LASTEXITCODE -ne 0 -or !$release.isDraft -or $release.assets.Count -ne $assets.Count) {throw 'Draft asset verification failed'}
@@ -113,7 +113,7 @@ try {
     git diff --cached --check
     if ($LASTEXITCODE -ne 0) {throw 'Invalid publication metadata diff'}
     if (git diff --cached --name-only) {
-        git commit -m "chore: 完善 $($m.version) 发行包索引"
+        git commit -m "chore: update $($m.version) release binaries"
         if ($LASTEXITCODE -ne 0) {throw 'Commit failed'}
     }
     $commit=(git rev-parse HEAD).Trim()
@@ -132,7 +132,7 @@ try {
 repository = "$($info.repository)"
 owner_id = $($info.owner_id)
 repository_id = $($info.repository_id)
-path = "plugins/copilot-suggestions"
+path = "plugins/copilot"
 version = "$($m.version)"
 commit = "$commit"
 

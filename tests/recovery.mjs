@@ -39,7 +39,7 @@ export async function recovery({listener,pipe,settings,doc}) {
     edit();
     await first.wait('textDocument/copilotSuggest');
     socket.destroy();
-    await host.wait('winc/setStatus',0,m=>m.params.text.includes('未连接'));
+    await host.wait('winc/setStatus',0,m=>m.params.text.includes('Disconnected'));
     edit();await delay(200);
     assert.equal(connections,1);
     assert.equal(host.messages('winc/setGhostText').length,0);
@@ -53,7 +53,7 @@ export async function recovery({listener,pipe,settings,doc}) {
     edit();
     const req=await second.wait('textDocument/copilotSuggest');
     second.error(req.id,-32000,'network unreachable');
-    await host.wait('winc/setStatus',0,m=>m.params.text.includes('请求暂缓'));
+    await host.wait('winc/setStatus',0,m=>m.params.text.includes('Temporarily paused'));
     edit();await delay(210);
     assert.equal(second.messages('textDocument/copilotSuggest').length,1);
     await close();

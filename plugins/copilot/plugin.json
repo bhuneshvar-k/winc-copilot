@@ -47,33 +47,33 @@
     "binaries": {
       "windows-x64": {
         "url": "https://github.com/bhuneshvar-k/winc-copilot/releases/download/v1.0.0/copilot-1.0.0-windows-x64.zip",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "size": 1
+        "sha256": "689a81f08e9085c6cfee48b6c54eee1bc22d092f0748a05eeae98f9dca97dc01",
+        "size": 1088398
       },
       "windows-arm64": {
         "url": "https://github.com/bhuneshvar-k/winc-copilot/releases/download/v1.0.0/copilot-1.0.0-windows-arm64.zip",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "size": 1
+        "sha256": "2c3b6cdfc005a983c012016aaaf9947dcf44470e6dfe77958b94559c16727d5f",
+        "size": 1005018
       },
       "macos-x64": {
         "url": "https://github.com/bhuneshvar-k/winc-copilot/releases/download/v1.0.0/copilot-1.0.0-macos-x64.zip",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "size": 1
+        "sha256": "dd82dc4e97ef7d25547f8c5d6cf2bf9909d5c4218df7bdfaba4422a0c85b2a1f",
+        "size": 1131403
       },
       "macos-arm64": {
         "url": "https://github.com/bhuneshvar-k/winc-copilot/releases/download/v1.0.0/copilot-1.0.0-macos-arm64.zip",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "size": 1
+        "sha256": "3de0bc48f0336cb36d5c9c594d2ae70baf268df6a160a8fa109783481674f178",
+        "size": 1056301
       },
       "linux-x64": {
         "url": "https://github.com/bhuneshvar-k/winc-copilot/releases/download/v1.0.0/copilot-1.0.0-linux-x64.zip",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "size": 1
+        "sha256": "eed260bb3de1903ba5d7f14dfbadaa5bc6f22a04d176b9401612bec3f82196e9",
+        "size": 1170914
       },
       "linux-arm64": {
         "url": "https://github.com/bhuneshvar-k/winc-copilot/releases/download/v1.0.0/copilot-1.0.0-linux-arm64.zip",
-        "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-        "size": 1
+        "sha256": "974411dafac9dbd071563a029a3a938c4ccb238399bd4a0a9dde818b9dd2bf49",
+        "size": 1079532
       }
     }
   },
